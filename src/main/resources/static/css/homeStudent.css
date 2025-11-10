@@ -1,0 +1,70 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f3eee2;
+}
+
+.top-bar {
+  background-color: #b58c50;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  align-items: center;
+}
+
+#logoutBtn {
+  background-color: #f05d23;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#logoutBtn:hover { background-color: #c74c1e; }
+
+main {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+
+.sidebar {
+  background-color: #cdb58c;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.sidebar button {
+  margin: 10px 0;
+  background-color: #f2e5cf;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.sidebar button:hover {
+  background-color: #e8d6b7;
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+}
+.content h2 {
+  color: #3d2f1b;
+}
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.form-row label {
+  width: 150px;
+}
+.form-row input {
+  flex: 1;
+  padding: 5px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Панель администратора</title>
+  <link rel="stylesheet" href="/css/homeAdmin.css">
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <h1>Панель администратора</h1>
+    <button id="logoutBtn">Выйти</button>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <button onclick="openProfile()">Профиль</button>
+    <button onclick="openStudents()">Студенты</button>
+    <button onclick="openDorms()">Общежития</button>
+    <button onclick="openApplications()">Заявки</button>
+    <button onclick="openStats()">Статистика</button>
+  </aside>
+
+  <section class="content">
+    <h2>Профиль администратора</h2>
+    <form id="adminForm">
+      <div class="form-row">
+        <label>Имя:</label>
+        <input type="text" id="firstName" readonly>
+      </div>
+      <div class="form-row">
+        <label>Фамилия:</label>
+        <input type="text" id="lastName" readonly>
+      </div>
+      <div class="form-row">
+        <label>Email:</label>
+        <input type="email" id="email" readonly>
+      </div>
+      <div class="form-row">
+        <label>Телефон:</label>
+        <input type="text" id="phone" readonly>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/js/homeAdmin.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Профиль студента</title>
+  <link rel="stylesheet" href="/css/homeStudent.css">
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <h1>Профиль студента</h1>
+    <button id="logoutBtn">Выйти</button>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <button onclick="openProfile()">Профиль</button>
+    <button onclick="openApplications()">Заявки</button>
+  </aside>
+
+  <section class="content">
+    <h2>Личные данные</h2>
+    <form id="studentForm">
+      <div class="form-row">
+        <label>Имя:</label>
+        <input type="text" id="firstName" readonly>
+      </div>
+      <div class="form-row">
+        <label>Фамилия:</label>
+        <input type="text" id="lastName" readonly>
+      </div>
+      <div class="form-row">
+        <label>Отчество:</label>
+        <input type="text" id="patronymic" readonly>
+      </div>
+      <div class="form-row">
+        <label>Факультет:</label>
+        <input type="text" id="faculty" readonly>
+      </div>
+      <div class="form-row">
+        <label>Группа:</label>
+        <input type="text" id="group" readonly>
+      </div>
+      <div class="form-row">
+        <label>Курс:</label>
+        <input type="text" id="course" readonly>
+      </div>
+      <div class="form-row">
+        <label>Дата рождения:</label>
+        <input type="text" id="birthDate" readonly>
+      </div>
+      <div class="form-row">
+        <label>Email:</label>
+        <input type="email" id="email" readonly>
+      </div>
+      <div class="form-row">
+        <label>Телефон:</label>
+        <input type="text" id="phone" readonly>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/js/homeStudent.js"></script>
+</body>
+</html>
