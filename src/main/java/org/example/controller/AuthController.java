@@ -4,6 +4,8 @@ import org.example.model.DormitoryStaff;
 import org.example.model.Student;
 import org.example.service.DormitoryStaffService;
 import org.example.service.StudentService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,35 +22,42 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         try {
-            // Проверяем студента
+            // Проверка студента
             Student student = studentService.getStudentByEmailAndPassword(request.getEmail(), request.getPassword());
             if (student != null) {
-                return "STUDENT";
+                return ResponseEntity.ok(new LoginResponse("STUDENT", student));
             }
 
-            // Проверяем персонал
+            // Проверка персонала
             DormitoryStaff staff = dormitoryStaffService.getDormitoryStaffByEmailAndPassword(request.getEmail(), request.getPassword());
             if (staff != null) {
-                return "ADMIN";
+                return ResponseEntity.ok(new LoginResponse("ADMIN", staff));
             }
 
-            return "INVALID";
+            // Неверные данные
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Неверный email или пароль");
+
         } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException("Ошибка при авторизации: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Ошибка при авторизации: " + e.getMessage());
         }
     }
 
     @PostMapping("/register")
-    public String register(@RequestBody DormitoryStaff staff) {
+    public ResponseEntity<?> register(@RequestBody DormitoryStaff staff) {
         try {
             boolean success = dormitoryStaffService.addDormitoryStaff(staff);
-            return success ? "OK" : "ERROR";
+            if (success)
+                return ResponseEntity.ok("OK");
+            else
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Не удалось добавить сотрудника");
         } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException("Ошибка при регистрации: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Ошибка при регистрации: " + e.getMessage());
         }
     }
 
@@ -62,5 +71,19 @@ public class AuthController {
 
         public String getPassword() { return password; }
         public void setPassword(String password) { this.password = password; }
+    }
+
+    /* DTO для ответа */
+    public static class LoginResponse {
+        private String role;
+        private Object user;
+
+        public LoginResponse(String role, Object user) {
+            this.role = role;
+            this.user = user;
+        }
+
+        public String getRole() { return role; }
+        public Object getUser() { return user; }
     }
 }

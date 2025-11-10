@@ -1,28 +1,53 @@
+document.addEventListener('DOMContentLoaded', () => {
+  // Проверяем авторизацию
+  const user = JSON.parse(localStorage.getItem('user'));
+  const role = localStorage.getItem('role');
+
+  console.log('User:', user); // Для отладки
+  console.log('Role:', role); // Для отладки
+
+  if (!user || !role || role !== 'STUDENT') {
+    console.log('Not authorized, redirecting to login');
+    window.location.href = "/html/login.html";
+    return;
+  }
+
+  // Загружаем данные студента если проверка прошла
+  loadStudent();
+
+  // Назначаем обработчик для кнопки выхода
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.clear();
+    window.location.href = "/html/login.html";
+  });
+});
+
 async function loadStudent() {
   try {
-    const response = await fetch('/api/student/me');
-    if (!response.ok) {
-      window.location.href = "/html/login.html";
-      return;
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if (!user || !user.studentId) {
+      throw new Error('User data not found');
     }
-    const s = await response.json();
-    document.getElementById('firstName').value = s.first_name;
-    document.getElementById('lastName').value = s.last_name;
-    document.getElementById('patronymic').value = s.patronymic;
-    document.getElementById('faculty').value = s.faculty;
-    document.getElementById('group').value = s.group_name;
-    document.getElementById('course').value = s.course;
-    document.getElementById('birthDate').value = s.birth_date;
-    document.getElementById('email').value = s.email;
-    document.getElementById('phone').value = s.phone;
-  } catch (e) {
-    console.error(e);
+
+    // Заполняем форму данными студента
+    document.getElementById('firstName').value = user.firstName  || '';
+    document.getElementById('lastName').value = user.lastName || '';
+    document.getElementById('patronymic').value = user.patronymic || '';
+    document.getElementById('faculty').value = user.faculty || '';
+    document.getElementById('group').value = user.group || '';
+    document.getElementById('course').value = user.course || '';
+    const birthDate = user.birthDate ? user.birthDate.split('T')[0] : '';
+        document.getElementById('birthDate').value = birthDate;
+    document.getElementById('email').value = user.email || '';
+    document.getElementById('phone').value = user.phoneNumber  || '';
+
+  } catch (error) {
+    console.error('Error loading student data:', error);
+    // Можно показать сообщение об ошибке, но не перенаправлять сразу
+    const errorElement = document.getElementById('errorMessage');
+    if (errorElement) {
+      errorElement.textContent = 'Ошибка загрузки данных: ' + error.message;
+    }
   }
 }
-
-document.getElementById('logoutBtn').onclick = async () => {
-  await fetch('/api/auth/logout', { method: 'POST' });
-  window.location.href = "/html/login.html";
-};
-
-loadStudent();

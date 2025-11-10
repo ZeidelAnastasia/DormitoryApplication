@@ -76,7 +76,7 @@ public class StudentService {
     }
 
     public boolean addStudent(Student student) {
-        String sql = "INSERT INTO students (first_name, last_name, birth_date, faculty, course, phone_number, email, gender, password_,group_,patronymic,room_id, benefit_id) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?,?)";
+        String sql = "INSERT INTO students (first_name, last_name, birth_date, faculty, course, phone_number, email, gender, password_,group, patronymic, room_id, benefit_id) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?,?)";
 
         try (Connection conn = DatabaseUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -106,7 +106,7 @@ public class StudentService {
     }
 
     public boolean updateStudent(Student student) {
-        String sql = "UPDATE students SET first_name = ?, last_name = ?, birth_date = ?, faculty = ?, course = ?, phone_number = ?, email = ?, gender = ?, password_ = ?,group_=?,patronymic=?, room_id = ? WHERE student_id = ?";
+        String sql = "UPDATE students SET first_name = ?, last_name = ?, birth_date = ?, faculty = ?, course = ?, phone_number = ?, email = ?, gender = ?, password_ = ?,group =?,patronymic=?, room_id = ? WHERE student_id = ?";
 
         try (Connection conn = DatabaseUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -185,7 +185,7 @@ public class StudentService {
     }
     public Student getStudentByEmailAndPassword(String email, String password) {
         Student student = null;
-        String sql = "SELECT * FROM Students WHERE email = ? AND password_ = ?";
+        String sql = "SELECT * FROM students WHERE email = ? AND password_ = ?";
 
         try (Connection conn = DatabaseUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -205,9 +205,10 @@ public class StudentService {
                 student.setPhoneNumber(rs.getString("phone_number"));
                 student.setEmail(rs.getString("email"));
                 student.setGender(rs.getString("gender"));
-                student.setGroup("group_");
+                student.setGroup("group");
                 student.setPatronymic("patronymic");
                 student.setRoomId(rs.getInt("room_id"));
+                student.setPassword(rs.getString("password_"));
             }
         } catch (SQLException e) {
             e.printStackTrace();

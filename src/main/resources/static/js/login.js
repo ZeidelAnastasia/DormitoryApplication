@@ -22,13 +22,19 @@ async function login() {
       throw new Error(msg || "Ошибка входа");
     }
 
-    const role = await response.text();
-    if (role === "STUDENT") {
+    const result = await response.json();
+
+    // Сохраняем пользователя и роль в localStorage
+    localStorage.setItem('user', JSON.stringify(result.user));
+    localStorage.setItem('role', result.role);
+
+    // Перенаправляем по роли
+    if (result.role === "STUDENT") {
       window.location.href = "/html/homeStudent.html";
-    } else if (role === "ADMIN") {
+    } else if (result.role === "ADMIN") {
       window.location.href = "/html/homeAdmin.html";
     } else {
-      errorDiv.textContent = "Неверный логин или пароль!";
+      errorDiv.textContent = "Неизвестная роль!";
     }
   } catch (error) {
     console.error("Ошибка:", error);
